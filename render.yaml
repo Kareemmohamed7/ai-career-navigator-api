@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: ai-career-navigator-api
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: AICN_SECRET
+        generateValue: true
+      - key: ALLOWED_ORIGIN
+        value: https://ai-career-navigator-app.surge.sh
